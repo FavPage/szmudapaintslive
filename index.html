@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Szmuda Paints Live — Portrety malowane na żywo na wesela i eventy</title>
+  <meta name="description" content="Maluję portrety gości na żywo podczas wesel, eventów firmowych i uroczystości prywatnych. Absolwentka Wydziału Malarstwa. Sztuka celebracji." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['Great Vibes', 'cursive'],
+            serif: ['Cormorant Infant', 'serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              50:  '#F5F0E8',
+              100: '#EDE4D0',
+              200: '#D8C9A8',
+              300: '#BFA882',
+              400: '#A08660',
+              500: '#7A6442',
+              600: '#5C4A2A',
+              700: '#3E3018',
+              800: '#2A1F0E',
+              900: '#1A1208',
+            },
+            forest: {
+              100: '#D4E8DF',
+              200: '#A8D1C0',
+              300: '#7AB8A0',
+              400: '#4E9E80',
+              500: '#3B7A62',
+              600: '#2E6150',
+              700: '#224A3D',
+              800: '#173328',
+              900: '#0E1F18',
+            },
+            gold: {
+              100: '#FDF3D7',
+              200: '#FAE3A0',
+              300: '#F5CC60',
+              400: '#E8B030',
+              500: '#C8922A',
+              600: '#A87420',
+              700: '#8A5C18',
+            },
+            parchment: '#FDFBF5',
+          },
+          boxShadow: {
+            clay:       '4px 4px 0px 0px rgba(46,97,80,0.18), inset -2px -2px 6px rgba(46,97,80,0.07)',
+            'clay-lg':  '6px 6px 0px 0px rgba(46,97,80,0.22), inset -3px -3px 10px rgba(46,97,80,0.07)',
+            'clay-hover':'7px 7px 0px 0px rgba(46,97,80,0.28), inset -2px -2px 6px rgba(46,97,80,0.1)',
+          },
+          borderRadius: {
+            '4xl': '3rem',
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-parchment font-sans text-ink-800 overflow-x-hidden">
+
+  <!-- ===================== NAV ===================== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="#" class="font-script text-2xl text-forest-700 leading-tight" aria-label="Szmuda Paints Live – strona główna">
+        Szmuda Paints Live
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-forest-700">
+        <a href="#jak-to-dziala" class="hover:text-forest-500 transition-colors duration-200 cursor-pointer">Jak to działa</a>
+        <a href="#oferta"        class="hover:text-forest-500 transition-colors duration-200 cursor-pointer">Oferta</a>
+        <a href="#galeria"       class="hover:text-forest-500 transition-colors duration-200 cursor-pointer">Galeria</a>
+        <a href="#o-mnie"        class="hover:text-forest-500 transition-colors duration-200 cursor-pointer">O mnie</a>
+        <a href="#kontakt"
+           class="bg-forest-600 text-parchment px-5 py-2 rounded-2xl border-2 border-forest-800 shadow-clay font-bold hover:bg-forest-700 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer">
+          Napisz do mnie
+        </a>
+      </div>
+
+      <button id="hamburger" class="md:hidden cursor-pointer p-2 rounded-xl border-2 border-forest-200 bg-white/70" aria-label="Otwórz menu" aria-expanded="false">
+        <svg class="w-5 h-5 text-forest-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="flex-col gap-2 px-4 pt-3 pb-4 md:hidden">
+      <a href="#jak-to-dziala" class="block py-2 text-forest-700 font-semibold hover:text-forest-500 cursor-pointer">Jak to działa</a>
+      <a href="#oferta"        class="block py-2 text-forest-700 font-semibold hover:text-forest-500 cursor-pointer">Oferta</a>
+      <a href="#galeria"       class="block py-2 text-forest-700 font-semibold hover:text-forest-500 cursor-pointer">Galeria</a>
+      <a href="#o-mnie"        class="block py-2 text-forest-700 font-semibold hover:text-forest-500 cursor-pointer">O mnie</a>
+      <a href="#kontakt" class="block text-center bg-forest-600 text-parchment px-5 py-2 rounded-2xl border-2 border-forest-800 font-bold cursor-pointer">Napisz do mnie</a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" class="relative min-h-screen flex items-end pb-20 pt-24">
+    <div class="absolute inset-0 z-0">
+      <img src="assets/img/hero.webp" alt="Ania maluje portret na żywo podczas wesela" class="w-full h-full object-cover object-top" />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <!-- Deco blobs -->
+    <div class="blob  absolute top-32 right-8  w-24 h-24 bg-gold-300/25   pointer-events-none z-0"></div>
+    <div class="blob2 absolute bottom-40 left-4 w-16 h-16 bg-forest-300/20 pointer-events-none z-0"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-2xl">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border-2 border-white/35 rounded-2xl px-4 py-1.5 mb-5">
+          <span class="w-2 h-2 bg-gold-300 rounded-full animate-pulse"></span>
+          <span class="text-white text-sm font-semibold">Sztuka celebracji</span>
+        </div>
+
+        <h1 class="font-script text-5xl sm:text-6xl lg:text-7xl text-white leading-tight mb-4 hero-text-shadow">
+          Portret ślubny gotowy<br />
+          <span class="text-gold-300">jeszcze przed tortem</span>
+        </h1>
+
+        <p class="font-serif text-xl sm:text-2xl text-white mb-8 leading-relaxed italic hero-sub-shadow">
+          Fotografujesz się z partnerem, a ja maluję.<br />
+          Po 15–30 minutach trzymacie w rękach portret — jeszcze ciepły od pędzla.
+        </p>
+
+        <div class="flex flex-wrap gap-4 items-center">
+          <a href="#kontakt"
+             class="bg-gold-500 text-ink-900 font-bold px-7 py-3.5 rounded-2xl border-2 border-gold-700 shadow-clay-lg hover:bg-gold-400 hover:-translate-y-1 transition-all duration-200 cursor-pointer text-lg">
+            Zapytaj o termin
+          </a>
+          <a href="#jak-to-dziala"
+             class="bg-white/15 backdrop-blur-sm text-white font-semibold px-7 py-3.5 rounded-2xl border-2 border-white/45 hover:bg-white/25 hover:-translate-y-1 transition-all duration-200 cursor-pointer text-lg">
+            Jak to działa?
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JAK TO DZIAŁA ===================== -->
+  <section id="jak-to-dziala" class="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="blob  absolute -top-10 -right-10 w-48 h-48 bg-forest-100/50 pointer-events-none"></div>
+    <div class="blob2 absolute bottom-0 -left-16 w-40 h-40 bg-gold-100/40  pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="font-script text-forest-400 text-2xl mb-1">proste jak malowanie</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink-800 squiggle inline-block">Jak to działa?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="clay-card p-8 text-center cursor-default">
+          <div class="step-badge w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 text-parchment font-bold text-2xl font-serif">
+            1
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink-800 mb-3">Robicie sobie zdjęcie</h3>
+          <p class="font-sans text-ink-600 leading-relaxed">
+            Nie musicie stać, pozować ani odchodzić od gości. Jeden kadr — i to wszystko, czego potrzebuję.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="clay-card p-8 text-center cursor-default" style="margin-top:1.5rem">
+          <div class="step-badge w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 text-parchment font-bold text-2xl font-serif">
+            2
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink-800 mb-3">Ja maluję</h3>
+          <p class="font-sans text-ink-600 leading-relaxed">
+            Ustawiam sztalugę, biorę pędzel i tworzę. Dyskretnie, w rytmie Waszego wesela — goście mogą podejść i popatrzeć.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="clay-card p-8 text-center cursor-default">
+          <div class="step-badge w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 text-parchment font-bold text-2xl font-serif">
+            3
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink-800 mb-3">Portret gotowy</h3>
+          <p class="font-sans text-ink-600 leading-relaxed">
+            Po 15–30 minutach odbieracie gotowy obraz. Jeszcze na tym samym przyjęciu — ciepły, prawdziwy, Wasz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DLACZEGO ===================== -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-forest-800 to-forest-600 relative overflow-hidden">
+    <div class="blob  absolute -top-8 left-1/4  w-32 h-32 bg-white/8  pointer-events-none"></div>
+    <div class="blob2 absolute -bottom-8 right-1/3 w-24 h-24 bg-gold-300/15 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <h2 class="font-script text-4xl sm:text-5xl text-parchment mb-5 drop-shadow-md">
+        Każde wesele ma album.<br />Mało które ma obraz.
+      </h2>
+      <p class="font-serif text-xl text-parchment/85 leading-relaxed italic mb-8">
+        Zdjęcia zostają w telefonie. Obraz malowany na żywo, podczas Waszego wesela —
+        to coś, co ludzie widzą na ścianie i pytają: <em>"skąd to macie?"</em>
+      </p>
+      <p class="font-sans text-gold-300 text-lg font-semibold">
+        Nie z galerii. Z Waszego przyjęcia.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== OFERTA ===================== -->
+  <section id="oferta" class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="blob absolute top-10 left-0 w-36 h-36 bg-forest-100/40 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="font-script text-forest-400 text-2xl mb-1">dla każdej okazji</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink-800">Na jakie uroczystości maluję?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Wesela -->
+        <div class="clay-card p-8 cursor-default">
+          <div class="w-12 h-12 bg-forest-100 rounded-2xl flex items-center justify-center mb-5 border-2 border-forest-200">
+            <svg class="w-6 h-6 text-forest-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink-800 mb-3">Wesela</h3>
+          <p class="font-sans text-ink-600 leading-relaxed">
+            Portret pary młodej, rodziców, dziadków, gości — malowany na żywo podczas przyjęcia.
+            Pamiątka, którą wieszasz na ścianie, nie chowasz w szufladzie.
+          </p>
+        </div>
+
+        <!-- Eventy firmowe -->
+        <div class="clay-card p-8 cursor-default" style="margin-top:1.5rem">
+          <div class="w-12 h-12 bg-gold-100 rounded-2xl flex items-center justify-center mb-5 border-2 border-gold-200">
+            <svg class="w-6 h-6 text-gold-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink-800 mb-3">Eventy firmowe</h3>
+          <p class="font-sans text-ink-600 leading-relaxed">
+            Nieszablonowa atrakcja, o której mówią wszyscy po powrocie do biura.
+            Idealnie wyróżnia Twoje wydarzenie i buduje atmosferę.
+          </p>
+        </div>
+
+        <!-- Uroczystości -->
+        <div class="clay-card p-8 cursor-default">
+          <div class="w-12 h-12 bg-ink-50 rounded-2xl flex items-center justify-center mb-5 border-2 border-ink-100">
+            <svg class="w-6 h-6 text-ink-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1L9.5 8.5H2L8 13l-2.5 7.5L12 16l6.5 4.5L16 13l6-4.5h-7.5L12 1z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink-800 mb-3">Uroczystości prywatne</h3>
+          <p class="font-sans text-ink-600 leading-relaxed">
+            Urodziny, rocznice, chrzciny — każda chwila warta zapamiętania zasługuje na swój obraz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERIA ===================== -->
+  <section id="galeria" class="py-20 px-4 sm:px-6 lg:px-8 bg-ink-50/40 relative overflow-hidden">
+    <div class="blob absolute top-0 right-0 w-52 h-52 bg-parchment pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="font-script text-forest-400 text-2xl mb-1">z ostatnich uroczystości</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink-800 mb-3">Realizacje</h2>
+        <p class="font-sans text-ink-500 text-lg">
+          Więcej prac znajdziesz na
+          <a href="https://www.instagram.com/szmuda.paints.live/" target="_blank" rel="noopener noreferrer"
+             class="text-forest-600 font-bold underline hover:text-forest-400 transition-colors cursor-pointer">
+            Instagramie
+          </a>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-10">
+        <!-- Real image -->
+        <div class="clay-card overflow-hidden aspect-square cursor-pointer">
+          <img src="assets/img/1.webp" alt="Portret malowany na żywo — realizacja" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+
+        <!-- Placeholders x5 -->
+        <div class="gallery-placeholder aspect-square flex flex-col items-center justify-center p-4 cursor-default">
+          <svg class="w-10 h-10 text-ink-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p class="text-ink-300 text-xs font-semibold">wkrótce</p>
+        </div>
+        <div class="gallery-placeholder aspect-square flex flex-col items-center justify-center p-4 cursor-default">
+          <svg class="w-10 h-10 text-ink-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p class="text-ink-300 text-xs font-semibold">wkrótce</p>
+        </div>
+        <div class="gallery-placeholder aspect-square flex flex-col items-center justify-center p-4 cursor-default">
+          <svg class="w-10 h-10 text-ink-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p class="text-ink-300 text-xs font-semibold">wkrótce</p>
+        </div>
+        <div class="gallery-placeholder aspect-square flex flex-col items-center justify-center p-4 cursor-default">
+          <svg class="w-10 h-10 text-ink-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p class="text-ink-300 text-xs font-semibold">wkrótce</p>
+        </div>
+        <div class="gallery-placeholder aspect-square flex flex-col items-center justify-center p-4 cursor-default">
+          <svg class="w-10 h-10 text-ink-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p class="text-ink-300 text-xs font-semibold">wkrótce</p>
+        </div>
+      </div>
+
+      <!-- Instagram CTA -->
+      <div class="text-center">
+        <a href="https://www.instagram.com/szmuda.paints.live/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-3 bg-gradient-to-r from-forest-700 to-forest-500 text-parchment font-bold px-8 py-3.5 rounded-2xl border-2 border-forest-900 shadow-clay hover:-translate-y-1 hover:shadow-clay-hover transition-all duration-200 cursor-pointer text-lg">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Zobacz więcej na Instagramie
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO ===================== -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="blob2 absolute -bottom-10 right-10 w-44 h-44 bg-forest-100/50 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="font-script text-forest-400 text-2xl mb-1">obejrzyj jak to wygląda</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink-800">Ania przy pracy</h2>
+      </div>
+
+      <div class="video-placeholder relative aspect-video flex flex-col items-center justify-center overflow-hidden cursor-pointer group">
+        <!-- Deco paint strokes -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+          <div class="absolute top-4 left-8 w-32 h-4 bg-white/60 rounded-full transform rotate-12 blob"></div>
+          <div class="absolute bottom-12 right-12 w-24 h-3 bg-gold-300/80 rounded-full transform -rotate-6 blob"></div>
+          <div class="absolute top-1/3 left-1/4 w-16 h-16 bg-white/30 rounded-full blob2"></div>
+        </div>
+
+        <div class="play-btn w-20 h-20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-200">
+          <svg class="w-9 h-9 text-white ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+
+        <p class="text-parchment font-serif text-xl italic font-semibold">Oglądaj jak rodzi się portret</p>
+        <p class="text-parchment/65 text-sm font-sans mt-2">film wkrótce — śledź Instagram</p>
+
+        <a href="https://www.instagram.com/szmuda.paints.live/" target="_blank" rel="noopener noreferrer"
+           class="absolute bottom-5 right-5 flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/35 rounded-xl px-4 py-2 text-parchment text-sm font-semibold hover:bg-white/25 transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          @szmuda.paints.live
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== O MNIE ===================== -->
+  <section id="o-mnie" class="py-20 px-4 sm:px-6 lg:px-8 bg-ink-50/30 relative overflow-hidden">
+    <div class="blob absolute top-10 right-0 w-40 h-40 bg-parchment pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+        <div class="relative">
+          <div class="clay-card overflow-hidden rounded-3xl aspect-[4/5]">
+            <img src="assets/img/omnie.webp" alt="Ania Szmuda — artystka malująca portrety na żywo" class="w-full h-full object-cover" />
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -right-4 bg-parchment clay-card px-5 py-3 flex items-center gap-2">
+            <span class="font-script text-forest-700 text-xl">Absolwentka</span>
+            <span class="font-sans text-xs text-ink-500 font-semibold">Wydziału Malarstwa</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-script text-forest-400 text-2xl mb-2">poznaj mnie</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink-800 mb-6">Maluję z uważnością</h2>
+
+          <div class="space-y-4 font-sans text-ink-600 leading-relaxed text-lg">
+            <p>
+              Jestem absolwentką Wydziału Malarstwa. Ale żeby namalować dobry portret na żywo,
+              dyplom to za mało — potrzeba umiejętności obserwacji człowieka w jego naturalnym
+              środowisku, w chwili radości, wzruszenia, w tańcu.
+            </p>
+            <p>
+              Wierzę, że sztuka nie należy do galerii. Należy do ludzi — do ich świąt, stołów i ścian.
+            </p>
+            <p class="font-serif text-forest-700 text-xl italic">
+              Dlatego maluję tam, gdzie dzieje się życie.
+            </p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="https://www.instagram.com/szmuda.paints.live/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-forest-700 font-semibold border-2 border-forest-300 rounded-2xl px-5 py-2.5 hover:bg-forest-50 transition-colors cursor-pointer">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              Instagram
+            </a>
+            <a href="#kontakt"
+               class="bg-forest-600 text-parchment font-bold px-6 py-2.5 rounded-2xl border-2 border-forest-800 shadow-clay hover:-translate-y-0.5 transition-all duration-200 cursor-pointer">
+              Napisz do mnie
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KONTAKT ===================== -->
+  <section id="kontakt" class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="blob  absolute -top-10 left-1/3  w-48 h-48 bg-forest-100/40 pointer-events-none"></div>
+    <div class="blob2 absolute bottom-0 right-0   w-36 h-36 bg-gold-100/30  pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <p class="font-script text-forest-400 text-2xl mb-2">zarezerwuj termin</p>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink-800 mb-4">
+        Chcesz mieć portret<br />ze swojego wesela?
+      </h2>
+      <p class="font-sans text-ink-600 text-lg mb-10 leading-relaxed">
+        Terminy znikają szybciej niż myślisz — szczególnie w sezonie weselnym.<br />
+        Napisz, opowiedz mi o swojej uroczystości, a razem ustalimy szczegóły.
+      </p>
+
+      <div class="clay-card p-8 max-w-lg mx-auto text-left">
+        <div class="font-script text-forest-700 text-3xl mb-6 text-center">Napisz do Ani</div>
+
+        <form id="contact-form" action="https://formsubmit.co/szmuda.paints.live@gmail.com" method="POST" class="space-y-4">
+          <!-- Honeypot -->
+          <input type="text" name="_honey" class="hidden" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="Nowe zapytanie ze strony Szmuda Paints Live" />
+          <input type="hidden" name="_next" value="#kontakt" />
+
+          <!-- Imię -->
+          <div>
+            <label for="name" class="block text-sm font-semibold text-ink-700 mb-1.5 font-sans">Imię i nazwisko</label>
+            <input type="text" id="name" name="name" required placeholder="Anna Kowalska"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-forest-200 bg-white/80 text-ink-800 font-sans text-sm placeholder-ink-300 focus:outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-200 transition-colors duration-200" />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-sm font-semibold text-ink-700 mb-1.5 font-sans">Twój e-mail</label>
+            <input type="email" id="email" name="email" required placeholder="anna@przykład.pl"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-forest-200 bg-white/80 text-ink-800 font-sans text-sm placeholder-ink-300 focus:outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-200 transition-colors duration-200" />
+          </div>
+
+          <!-- Typ uroczystości -->
+          <div>
+            <label for="type" class="block text-sm font-semibold text-ink-700 mb-1.5 font-sans">Rodzaj uroczystości</label>
+            <select id="type" name="rodzaj_uroczystosci"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-forest-200 bg-white/80 text-ink-800 font-sans text-sm focus:outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-200 transition-colors duration-200 cursor-pointer appearance-none">
+              <option value="">Wybierz...</option>
+              <option value="wesele">Wesele</option>
+              <option value="event-firmowy">Event firmowy</option>
+              <option value="uroczystosc-prywatna">Uroczystość prywatna</option>
+              <option value="inne">Inne</option>
+            </select>
+          </div>
+
+          <!-- Wiadomość -->
+          <div>
+            <label for="message" class="block text-sm font-semibold text-ink-700 mb-1.5 font-sans">Opowiedz mi o swoim wydarzeniu</label>
+            <textarea id="message" name="wiadomosc" rows="3" placeholder="Data, miejsce, cokolwiek, co chcesz mi powiedzieć..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-forest-200 bg-white/80 text-ink-800 font-sans text-sm placeholder-ink-300 focus:outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-200 transition-colors duration-200 resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-forest-600 text-parchment font-bold text-lg px-8 py-3.5 rounded-2xl border-2 border-forest-900 shadow-clay-lg hover:bg-forest-700 hover:-translate-y-0.5 hover:shadow-clay-hover transition-all duration-200 cursor-pointer">
+            Wyślij wiadomość
+          </button>
+        </form>
+
+        <div class="mt-5 pt-5 border-t border-forest-100 text-center">
+          <p class="text-ink-400 text-xs font-sans mb-2">lub odezwij się bezpośrednio</p>
+          <a href="https://www.instagram.com/szmuda.paints.live/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-forest-700 font-semibold hover:text-forest-500 transition-colors cursor-pointer text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            @szmuda.paints.live
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-ink-900 text-ink-200 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+        <div>
+          <div class="font-script text-3xl text-parchment mb-3">Szmuda Paints Live</div>
+          <p class="font-sans text-ink-400 text-sm leading-relaxed">
+            Portrety malowane na żywo podczas wesel, eventów firmowych i uroczystości prywatnych.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-parchment mb-4 text-lg">Nawigacja</h3>
+          <ul class="space-y-2 text-ink-400 text-sm font-sans">
+            <li><a href="#jak-to-dziala" class="hover:text-parchment transition-colors cursor-pointer">Jak to działa</a></li>
+            <li><a href="#oferta"        class="hover:text-parchment transition-colors cursor-pointer">Oferta</a></li>
+            <li><a href="#galeria"       class="hover:text-parchment transition-colors cursor-pointer">Galeria</a></li>
+            <li><a href="#o-mnie"        class="hover:text-parchment transition-colors cursor-pointer">O mnie</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-parchment mb-4 text-lg">Kontakt</h3>
+          <ul class="space-y-2 text-ink-400 text-sm font-sans">
+            <li><a href="mailto:szmuda.paints.live@gmail.com" class="hover:text-parchment transition-colors cursor-pointer">szmuda.paints.live@gmail.com</a></li>
+            <li>
+              <a href="https://www.instagram.com/szmuda.paints.live/" target="_blank" rel="noopener noreferrer" class="hover:text-parchment transition-colors cursor-pointer flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                @szmuda.paints.live
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-ink-700 pt-6 text-center text-ink-500 text-xs font-sans">
+        © 2025 Szmuda Paints Live — Sztuka celebracji
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+</body>
+</html>
